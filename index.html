@@ -85,7 +85,7 @@ button:focus-visible,.tile:focus-visible{outline:4px solid var(--amber);outline-
 .opts{display:flex;gap:8px;margin-top:6px}.opts button{flex:1;text-align:left;font-size:17px;min-height:88px;padding:8px 12px;line-height:1.25}@media(max-height:700px){.opts button{min-height:0;font-size:16px;padding:5px 10px;line-height:1.18}.zone{min-height:96px}.tray{min-height:50px;margin:4px 0 6px}}
 .gate{position:absolute;inset:0;background:rgba(251,247,230,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:20px;z-index:100}
 .gate h2{font-size:34px}.gate .small{font-size:16px;color:var(--grey)}
-.start{max-width:640px;margin:auto;text-align:center}.start input{font:700 22px Arial;padding:8px 12px;border:3px solid var(--teal);border-radius:10px;width:100%;margin:4px 0 12px;background:#fff;color:var(--ink)}
+.start .ctx{font-size:16px;line-height:1.3;margin:6px 0 8px;color:var(--ink)}.start .cred{font-size:12px;line-height:1.25;color:var(--grey);margin:10px 0 0}.start{max-width:700px;margin:auto;text-align:center}.start input{font:700 22px Arial;padding:8px 12px;border:3px solid var(--teal);border-radius:10px;width:100%;margin:4px 0 12px;background:#fff;color:var(--ink)}
 .key{display:flex;gap:14px;justify-content:center;margin:6px 0 12px;flex-wrap:wrap}.key div{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:700}
 .sr{position:absolute;left:-9999px}
 .pigbox{position:relative;width:calc(var(--k,1)*140px);height:calc(var(--k,1)*140px)}.pigbox img{width:100%;height:100%;display:block}.pigbox svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.tube{width:calc(var(--k,1)*140px);height:calc(var(--k,1)*145px)}.mol{width:calc(var(--k,1)*340px);height:calc(var(--k,1)*136px)}.tch{width:calc(var(--k,1)*220px);height:calc(var(--k,1)*111px)}
@@ -142,17 +142,19 @@ document.addEventListener("keydown",e=>{if(e.key==="f"||e.key==="F"){if(S.gate){
 $("#hint").onclick=()=>{const h=[
   "Hint: the first step happens at the farm. The last step compares with databases. A step that gives you nothing the next step needs does not belong.",
   "Hint: find a read whose first 4 letters are the same as the last 4 letters of another read. Put it one row above or below, so the matching letters line up.",
-  "Hint: drag the strip until it touches a reference, press Scan, and watch every letter. Fewest differences wins.",
-  "Hint: touch a sample with the strip and press Scan first, then drag its card into the box that matches its number of differences."][S.level];if(h){lose();say(h)}};
+  "Hint: drag our contig until it touches a reference, press Scan, and watch every letter. Fewest differences wins.",
+  "Hint: touch a sample with the farmhand's sequence and press Scan first, then drag its card into the box that matches its number of differences."][S.level];if(h){lose();say(h)}};
 // every level uses the same frame: title + one-line instructions, a stage that fills the rest of the window, one message bar
 function shell(w,title,sub){w.innerHTML=`<div class="hd"><h2>${title}</h2><p class="sub">${sub}</p></div><div id="stage"></div><div class="bar"><span id="msg" class="info"></span></div>`;return $("#stage")}
 
 /* ---------- start ---------- */
 function start(w){
  w.innerHTML=`<div class="start"><h2 style="font-size:40px">Sequencing lab</h2><p class="sub" style="font-size:20px">Today it&rsquo;s your job to fix the protocol, sequence the genome and analyse the data to provide more detail on where this virus may have come from and how it&rsquo;s spreading.</p>
+ <p class="ctx">This game is part of the <b>ARTIC Network Public Engagement Outbreak Simulation</b>, an activity for high school and university students. You play it as part of the workshop, which gives you the extra background you need.</p>
  <label>Team name<input id="tn" value="Team 1" maxlength="24"></label>
  <div class="key">${"ACGT".split("").map(c=>`<div>${tileEl(c)} ${D.colorNames[c]}</div>`).join("")}</div>
- <button id="go" style="font-size:24px;min-height:56px">Start</button></div>`;
+ <button id="go" style="font-size:24px;min-height:56px">Start</button>
+ <p class="cred">Work supported by the Wellcome Trust and the Gates Foundation. Game and workshop developed by Prof. Ian Goodfellow and Dr M. Hosmillo, University of Cambridge. The Outbreak simulation is based on a concept developed by Dr Lucy Thorne, Imperial College London. Software drafted with AI assistance (Claude, Anthropic).</p></div>`;
  $("#go").onclick=()=>{S.team=$("#tn").value.trim()||"Team";go(0)}}
 
 /* ---------- level 1: corrupted protocol: 7 real steps + 3 decoys scattered over the page; fill the 7 slots; count-only feedback; then explain one step ---------- */
@@ -381,7 +383,7 @@ function scanUI(host,rows,o){
 /* ---------- level 3: which virus? ---------- */
 function lvl2(w){
  const G=S.contig||D.genome;
- const st=shell(w,"Which virus is it?","Drag the blue strip until it touches a reference, then press Scan. ✓ = same letter, ✗ = different letter. Scan all five, then pick the reference that matches best. Keyboard: Tab to the strip, arrow keys move it, Enter scans.");
+ const st=shell(w,"Which virus is it?","Drag our contig until it touches a reference, then press Scan. ✓ = same letter, ✗ = different letter. Scan all five, then pick the reference that matches best. Keyboard: Tab to the strip, arrow keys move it, Enter scans.");
  const rows=D.refOrder.map(k=>({key:k,name:D.names[k],seq:D.refs[k]}));let picked=false,ui;say("Drag the strip to touch a reference, then press Scan.");
  ui=scanUI(st,rows,{base:G,stripLabel:"Our contig",pick:true,
   onRow:r=>{if(r.key==="JEV")say(`${r.name}: the first ${WORD(D.trapPrefix.length)} letters match (${D.trapPrefix}), then they change.`)},
@@ -397,7 +399,7 @@ function lvl2(w){
 /* ---------- level 4: where did it come from? scan, sort onto the closeness ladder, answer the Director ---------- */
 function lvl3(w){
  const G=S.contig||D.genome;
- const st=shell(w,"Where did it come from?","1. Drag the blue strip until it touches a sample, then press Scan. 2. Drag its card into the box that matches its number of differences.");
+ const st=shell(w,"Where did it come from?","1. Drag the farmhand's sequence until it touches a sample, then press Scan. 2. Drag its card into the box that matches its number of differences.");
  st.classList.add("col");
  const rows=D.linkage.map(l=>({key:l.short,name:l.short,full:l.label,seq:l.seq,expect:l.diffs}));say("Drag the strip to touch a sample, then press Scan.");
  const sh=el("div");sh.style.cssText=`flex:none;position:relative;height:${Math.round(st.clientHeight*.52)}px`;
@@ -414,7 +416,7 @@ function lvl3(w){
   if(hit===bandOf(r.diffs)){zones.children[hit].querySelector(".zc").appendChild(c);c.onpointerdown=null;c.classList.add("ok");placed++;say(`${r.name}: ${r.diffs} difference${r.diffs===1?"":"s"}. Right.`,"ok");if(placed===rows.length)finishSort()}
    else{lose();c.classList.add("wob");setTimeout(()=>c.classList.remove("wob"),450);say(`Not there. ${r.name} has ${r.diffs} difference${r.diffs===1?"":"s"}: which box says that?`,"no")}};
  shuffle(rows.slice()).forEach(r=>{const c=el("div","scard lock",`${r.name}<small>Scan it first</small>`);r.card=c;c.title=r.full;c.tabIndex=0;let ox=0,oy=0,drag=false;tray.appendChild(c);
-  c.onpointerdown=e=>{if(!r.ready4){say(`Scan ${r.name} first: press its Scan button or drag the blue strip to it.`);return}c.setPointerCapture(e.pointerId);const b=c.getBoundingClientRect();ox=e.clientX-b.left;oy=e.clientY-b.top;drag=true;c.style.cssText=`position:fixed;left:${b.left}px;top:${b.top}px;width:${b.width}px;z-index:90;cursor:grabbing`};
+  c.onpointerdown=e=>{if(!r.ready4){say(`Scan ${r.name} first: press its Scan button or drag the farmhand's sequence to it.`);return}c.setPointerCapture(e.pointerId);const b=c.getBoundingClientRect();ox=e.clientX-b.left;oy=e.clientY-b.top;drag=true;c.style.cssText=`position:fixed;left:${b.left}px;top:${b.top}px;width:${b.width}px;z-index:90;cursor:grabbing`};
   c.onpointermove=e=>{if(!drag)return;c.style.left=(e.clientX-ox)+"px";c.style.top=(e.clientY-oy)+"px"};
   c.onpointerup=e=>{if(!drag)return;drag=false;c.style.cssText="";let hit=-1;[...zones.children].forEach((z,i)=>{const b=z.getBoundingClientRect();if(e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom)hit=i});
    tryDrop(r,c,hit)};
