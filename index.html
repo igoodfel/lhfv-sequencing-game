@@ -13,8 +13,11 @@ header h1{margin:0;font-size:18px;cursor:pointer}header .sp{flex:1}
 .lv button.on{background:var(--amber);color:var(--ink)}.lv button.done{background:#2E8B57;color:#fff}.lv button[role=button]{cursor:pointer}
 #stars{font-size:20px;color:var(--amber);letter-spacing:1px}#team{font-weight:700;font-size:15px}
 @media(pointer:coarse){body.fsmode header{padding-top:26px;height:76px}}
+@media(max-height:450px){main #stage{min-height:430px}main{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}.bar{position:sticky;bottom:0;background:var(--paper);z-index:60;padding-bottom:4px}header{height:42px}header button{min-height:32px;font-size:14px;padding:2px 10px}.start h2{font-size:28px!important}.start .sub{font-size:16px!important}}
+@media(max-width:900px){header{flex-wrap:wrap;height:auto;min-height:50px;padding-top:6px;padding-bottom:6px;row-gap:6px}header h1{font-size:18px}.lv button{padding:3px 10px;font-size:14px}}
+@media(max-height:450px){header{flex-wrap:nowrap;padding-top:0;padding-bottom:0;row-gap:0}header h1{display:none}#stars{display:none}#restart{font-size:0;padding:2px 10px;margin-left:0}#restart::before{content:"\21BA";font-size:18px}.lv button{padding:2px 8px;font-size:13px}}
 header button{min-height:38px;padding:3px 14px;font-size:15px;border-width:2px;border-radius:8px}#restart{margin-left:16px}@media(max-width:1180px){#fs .tx{display:none}#fs{padding:3px 10px}}@media(max-width:1100px){#restart{margin-left:0}header{gap:6px}#team{display:none}}
-main{flex:1;min-height:0;padding:6px 16px 8px;position:relative;display:flex;flex-direction:column}
+main{flex:1;min-height:0;padding:6px max(16px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));position:relative;display:flex;flex-direction:column}
 .hd{flex:none}h2{margin:0;font-size:24px;line-height:1.15;color:var(--teal)}p.sub{margin:1px 0 6px;color:var(--grey);font-size:16px;line-height:1.25}
 #stage{flex:1;min-height:0;position:relative}
 button{font:700 18px Arial,Helvetica,sans-serif;min-height:42px;padding:6px 18px;border-radius:10px;border:0;background:var(--teal);color:#fff;cursor:pointer}
@@ -27,13 +30,13 @@ button:focus-visible,.tile:focus-visible{outline:4px solid var(--amber);outline-
 .tile.A{background:#1F6FB2;color:#fff}.tile.C{background:#F2C230;color:var(--ink)}.tile.G{background:#fff;color:var(--ink)}.tile.T{background:#262626;color:#fff}
 /* level 1: protocol puzzle (drawn at 974 x 448, scaled to fit the stage) */
 #pz{position:absolute;left:0;top:0;width:1250px;transform-origin:0 0}
-.piece{position:absolute;width:170px;height:112px;cursor:grab;touch-action:none;filter:drop-shadow(0 2px 0 #CFC8B0)}
+.piece{position:absolute;width:170px;height:112px;cursor:grab;touch-action:none;-webkit-touch-callout:none}.piece::before{content:"";position:absolute;inset:0;background:#CFC8B0;transform:translateY(2px);clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%,8% 50%)}
 .piece .shape{position:absolute;inset:0;background:#fff;clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%,8% 50%)}
 .piece .in{position:absolute;left:10%;right:10%;top:3px;bottom:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:15px;line-height:1.12;gap:3px}
-.piece img{height:36px;pointer-events:none}.piece.drag{cursor:grabbing;z-index:50;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.piece img{height:36px;pointer-events:none}.piece.drag{cursor:grabbing;z-index:50}.piece.drag::before{background:rgba(14,59,67,.35);transform:translateY(7px)}
 .piece .shape.okp{background:#CDEBD6}.piece .num{position:absolute;top:3px;left:14px;background:var(--teal);color:#fff;border-radius:12px;padding:0 8px;font-size:14px}
 .piece .shape.badp{background:#F6C9C7}.piece .flag{position:absolute;bottom:-30px;left:14%;right:14%;text-align:center;font-weight:700;font-size:17px;color:#B3261E;background:#fff;border:2px solid #E04B47;border-radius:8px;padding:0 4px;white-space:nowrap}.piece .flag.ok{color:#14702F;right:auto;left:30px;bottom:auto;top:6px;font-size:24px;background:none;border:0}
-.piece.glow{filter:drop-shadow(0 0 0 #000) drop-shadow(0 0 8px #E8A317)}
+.piece.glow::before{background:#E8A317;transform:scale(1.07)}
 #jr{position:absolute;display:flex;flex-direction:column;gap:8px}
 #lane{position:relative;flex:none;height:178px;background:#fff;border:2px solid #CFC8B0;border-radius:12px;overflow:hidden;--cw:17px}
 .gifrow{display:flex;align-items:center;gap:20px}.gw{position:relative;display:block;flex:none}.pgif{display:block;width:calc(var(--k,1)*165px);height:calc(var(--k,1)*189px)}.gw .frz{position:absolute;left:0;top:0}.gifrow .cap{display:block;width:calc(var(--k,1)*330px);text-align:left;font-size:19px;line-height:1.3;white-space:normal}
@@ -125,13 +128,15 @@ $("#home").onclick=()=>S.level<0?0:armed($("#home"),backToStart,"Back to start? 
 $("#restart").onclick=()=>{if(S.level<0)return;armed($("#restart"),()=>{S.stars[S.level]=3;S.done[S.level]=false;go(S.level)},"Sure? Tap again")};
 function show(){const wrap=$("#main");wrap.innerHTML="";const f=[start,lvl0,lvl1,lvl2,lvl3,finish][S.level+1];f(wrap);S.fit=[wrap.clientWidth,wrap.clientHeight];nav()}
 /* the layout is measured when a level starts; if the window is resized or zoomed later (F11, ctrl +/-), offer a re-fit instead of silently clipping */
-let rzT;window.addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(()=>{const m=$("#main"),old=$("#refit");if(S.level<0||S.level>3||!S.fit)return;
- const ch=Math.abs(m.clientWidth-S.fit[0])>20||Math.abs(m.clientHeight-S.fit[1])>20;
- if(ch&&!old){const b=el("button",null,"Window size changed: re-fit (restarts this level)");b.id="refit";b.onclick=()=>go(S.level);$(".bar").appendChild(b)}else if(!ch&&old)old.remove()},400)});
+let rzT;window.addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(()=>{const m=$("#main");if(S.level<0||S.level>3||!S.fit||S.gate)return;
+ const w=m.clientWidth,h=m.clientHeight,flip=(w>h)!==(S.fit[0]>S.fit[1]);
+ const ch=flip||w<S.fit[0]-20||h<S.fit[1]-20;   // turned over, or now smaller than the layout was made for
+ const won=/Next level/.test(($(".bar")||{}).textContent||"");   // a finished level keeps its screen and its Next level button
+ if(ch&&!won)go(S.level)},500)});   // turned the iPad or resized the window: fit this level to the new size (restarts the level)
 function go(l){S.level=l;S.gate=false;show()}
 function gateTo(next){ // facilitator gate between levels
-  S.done[S.level]=true;nav();const g=el("div","gate",`<h2>Level ${S.level+1} done ★${S.stars[S.level]}</h2><div style="font-size:22px">Wait for your facilitator.</div><div class="small">Facilitator: press <b>F</b> to continue.</div>`);
-  $("#main").appendChild(g);S.gate=()=>go(next)}
+  S.done[S.level]=true;nav();const g=el("div","gate",`<h2>Level ${S.level+1} done ★${S.stars[S.level]}</h2><div style="font-size:22px">Wait for your facilitator.</div><button id="gobtn" style="font-size:24px;padding:10px 30px;margin-top:6px">Continue ▶︎</button><div class="small">Facilitator: tap Continue (or press F).</div>`);
+  $("#main").appendChild(g);S.gate=()=>go(next);g.querySelector("#gobtn").onclick=()=>{if(S.gate){const f=S.gate;S.gate=null;f()}}}
 document.addEventListener("keydown",e=>{if(e.key==="f"||e.key==="F"){if(S.gate){const g=S.gate;S.gate=null;g()}}
   if(e.shiftKey&&e.altKey&&/Digit[0-5]/.test(e.code)){go(+e.code.slice(5)-1)}}); // Shift+Alt+0..5 = jump (facilitator / testing)
 $("#hint").onclick=()=>{const h=[
@@ -260,9 +265,9 @@ function lvl0(w){
   if(id===run)say("The sample has gone from the farm to a match. Click any step to read about it again.","ok")}
  function reveal(why){solved=true;pcs.forEach(p=>{if(p.id>7){p.el.style.display="none";return}p.slot=p.id-1;p.el.style.cursor="pointer";p.el.querySelector(".shape").classList.add("okp");p.el.appendChild(el("span","num",String(p.id)));
    p.el.onclick=()=>{run++;showInfo(p.id-1);setTok(p.id-1,false)}});place();
-  $("#show").hidden=true;const c=$("#chk");c.hidden=false;c.textContent="Next level ▶";c.onclick=()=>gateTo(1);
-  $("#chk").insertAdjacentHTML("afterend",`<button class="alt" id="pause">⏸ Pause</button><button class="alt" id="nextstep">Next step ▶</button><button class="alt" id="replay">↻ Play again</button>`);
-  $("#replay").onclick=()=>play(0);$("#nextstep").onclick=()=>play(Math.min(6,cur+1));$("#pause").onclick=()=>{paused=!paused;{const g=tok.querySelector(".pgif:not(.frz)");tok.querySelectorAll(".frz").forEach(x=>x.remove());if(paused&&g){const c=document.createElement("canvas");c.width=300;c.height=344;c.className="pgif frz";c.getContext("2d").drawImage(g,0,0,300,344);g.parentNode.appendChild(c)}}$("#pause").textContent=paused?"▶ Resume":"⏸ Pause";jr.classList.toggle("paused",paused)};
+  $("#show").hidden=true;const c=$("#chk");c.hidden=false;c.textContent="Next level ▶︎";c.onclick=()=>gateTo(1);
+  $("#chk").insertAdjacentHTML("afterend",`<button class="alt" id="pause">⏸ Pause</button><button class="alt" id="nextstep">Next step ▶︎</button><button class="alt" id="replay">↻ Play again</button>`);
+  $("#replay").onclick=()=>play(0);$("#nextstep").onclick=()=>play(Math.min(6,cur+1));$("#pause").onclick=()=>{paused=!paused;{const g=tok.querySelector(".pgif:not(.frz)");tok.querySelectorAll(".frz").forEach(x=>x.remove());if(paused&&g){const c=document.createElement("canvas");c.width=300;c.height=344;c.className="pgif frz";c.getContext("2d").drawImage(g,0,0,300,344);g.parentNode.appendChild(c)}}$("#pause").textContent=paused?"▶︎ Resume":"⏸ Pause";jr.classList.toggle("paused",paused)};
   say(`${why} Click a step to read about it.`,"ok");
   jr=el("div",null,`<div id="lane"><div class="trk"></div></div><div id="info"></div>`);jr.id="jr";jr.style.cssText=`left:${pz.style.left};width:${PW*sc}px;top:${(SY+ph+16)*sc}px;bottom:0`;st.appendChild(jr);
   lane=$("#lane");info=$("#info");{const avail=st.clientHeight-(SY+ph+16)*sc,laneH=Math.round(Math.max(150,Math.min(270,avail-8-98)));lane.style.height=laneH+"px";lane.style.setProperty("--k",Math.min(1,(laneH-38)/190).toFixed(3))}for(let i=0;i<7;i++){const d=el("div","stn",String(i+1));d.style.left=(sx(i)-11)+"px";lane.appendChild(d)}
@@ -313,7 +318,7 @@ function lvl1(w){
   const n=[..."ACGT"].map(c=>`${c}: ${[...contig].filter(x=>x===c).length}`).join("  ");
   cbox.innerHTML=`<div class="card2" style="padding:4px 10px"><b style="font-size:15px">Your contig: ${contig.length} letters. Self-check: ${n}</b><div style="line-height:0;white-space:nowrap;overflow:hidden;--cw:${Math.min(cw,26,Math.floor((W-40)/contig.length))}px">${[...contig].map(c=>tileEl(c)).join("")}</div></div>`;
   const ok=contig===G;say(ok?`Contig built: ${contig.length} letters. Every read used.`:`Joined, but this is not the ${GL} letters we expect. Ask your facilitator.`,ok?"ok":"no");
-  if(ok){const b=el("button",null,"Next level ▶");b.onclick=()=>gateTo(2);$(".bar").appendChild(b)}}
+  if(ok){const b=el("button",null,"Next level ▶︎");b.onclick=()=>gateTo(2);$(".bar").appendChild(b)}}
  function settle(group){
    const best=trySnap(group);let bad=null;
    if(best){group.forEach(g=>{g.x+=best.tx;g.y+=best.ty;lay(g)});if(!best.ok){bad=best;lose();group.forEach(g=>g.el.classList.add("wob"));setTimeout(()=>group.forEach(g=>g.el.classList.remove("wob")),450)}}
@@ -343,12 +348,12 @@ function lvl1(w){
 function scanUI(host,rows,o){
  const G=o.base,N=rows.length,W=host.clientWidth,H=host.clientHeight,LX=176,RX=128;
  const cw=Math.max(12,Math.min(30,Math.floor((W-LX-RX-12)/GL),Math.floor((Math.floor((H-4)/(N+1))-18)/1.12)));host.style.setProperty("--cw",cw+"px");
- const th=Math.round(cw*1.12),SH=th+14,sl=Math.min(th+64,Math.floor((H-4-SH)/N));
+ const th=Math.round(cw*1.12),SH=Math.max(th+14,46),sl=Math.min(th+64,Math.floor((H-4-SH)/N));
  const box=el("div");box.style.cssText=`position:relative;height:${N*sl+SH+4}px;width:${LX+GL*(cw-1)+RX}px;margin:0 auto`;host.appendChild(box);
  const sbx=LX+GL*(cw-1)+10;let cur=Math.max(0,N-2),scanned=0,busy=false,done=false,docked=false,SY0=0;
  rows.forEach((r,i)=>{r.i=i;const lab=el("div","slab mv",`${r.name}<div class="rs">Not scanned yet</div>`);lab.style.cssText=`left:0;width:${LX-8}px;height:${sl}px;padding-top:${Math.max(0,(th-16)/2)}px`;
   const row=el("div","srow mv",[...r.seq].map(c=>`<span class="tile ${c} ref">${c}</span>`).join(""));row.style.left=LX+"px";
-  const sb=el("button","sbtn alt mv","Scan");sb.style.left=sbx+"px";sb.style.width=(RX-12)+"px";sb.style.height=Math.min(th+4,sl-4)+"px";sb.disabled=true;sb.onclick=()=>{if(r.ready)o.onPick(r);else if(docked&&cur===i)scan(r)};
+  const sb=el("button","sbtn alt mv","Scan");sb.style.left=sbx+"px";sb.style.width=(RX-12)+"px";{const hb=Math.min(Math.max(th+4,34),sl-4);sb.style.height=hb+"px";sb.style.marginTop=Math.round(-(hb-(th+4))/2)+"px";sb.style.fontSize=Math.max(11,Math.min(16,hb-12))+"px";sb.style.padding="0 6px";sb.style.lineHeight="1";sb.style.borderWidth="2px"}sb.disabled=true;sb.onclick=()=>{if(r.ready)o.onPick(r);else if(docked&&cur===i)scan(r)};
   r.lab=lab;r.row=row;r.sb=sb;box.append(lab,row,sb)});
  const strip=el("div","srow",`<span class="slab me" style="left:-${LX-3}px;top:-1px;width:${LX-26}px">${o.stripLabel} ↕</span>`+[...G].map(c=>tileEl(c,"ref")).join(""));
  strip.style.cssText+=`;left:${LX-7}px;padding:3px;border:4px solid var(--teal);border-radius:9px;background:var(--pale);cursor:grab;touch-action:none;z-index:5`;box.appendChild(strip);
@@ -358,7 +363,7 @@ function scanUI(host,rows,o){
  function layout(){rows.forEach(r=>{const t=rowTop(r.i);r.lab.style.top=t+"px";r.row.style.top=t+"px";r.sb.style.top=t+"px"})}
  function place(){strip.style.top=(cur*sl)+"px";layout();lights()}
  strip.tabIndex=0;strip.setAttribute("role","group");
- place();strip.style.top=Math.round((cur+0.5)*sl)+"px";rows.forEach(r=>{[r.lab,r.row,r.sb].forEach(x=>x.classList.add("mv"))});
+ place();strip.style.top=(cur*sl+Math.max(0,Math.round((SH-th-14)/2))+2)+"px";rows.forEach(r=>{[r.lab,r.row,r.sb].forEach(x=>x.classList.add("mv"))});
  let off=0,drag=false;
  strip.onpointerdown=e=>{if(busy)return;strip.setPointerCapture(e.pointerId);drag=true;docked=false;strip.classList.remove("mv");strip.style.cursor="grabbing";off=e.clientY-box.getBoundingClientRect().top-parseFloat(strip.style.top);lights()};
  strip.onpointermove=e=>{if(!drag)return;const y=Math.max(0,Math.min((N-1)*sl,e.clientY-box.getBoundingClientRect().top-off));strip.style.top=y+"px";const nc=Math.max(0,Math.min(N-1,Math.round(y/sl)));if(nc!==cur){cur=nc;layout()}
@@ -385,7 +390,7 @@ function lvl2(w){
    picked=true;say(`It is LHFV: all ${GL} letters match. Careful: LHFV and Japanese encephalitis share the same first ${WORD(D.trapPrefix.length)} letters (${D.trapPrefix}). Stop early and you pick the wrong virus.`,"ok");ui.hide();$(".hd .sub").style.display="none";dbStep()}});
  function dbStep(){const h=el("div",null,`<div class="card2"><b>Five references is easy. A real lab's database holds thousands.</b> The computer does the scanning. Search ${D.decoys.length+5} viruses at once: <button id="dbgo" style="margin-left:8px;min-height:36px;padding:2px 14px">Search the database</button></div><div id="dbres" class="lbgrid"></div>`);st.appendChild(h);
   $("#dbgo").onclick=()=>{$("#dbgo").disabled=true;const all=[...rows.map(r=>({name:r.name,seq:r.seq})),...D.decoys].map(x=>({...x,d:[...x.seq].filter((c,i)=>c!==G[i]).length})).sort((a,b)=>a.d-b.d||a.name.localeCompare(b.name));
-   const res=$("#dbres");let n=0;const iv=setInterval(()=>{if(n>=all.length){clearInterval(iv);say("Best match: LHFV, a 100% match across the sequenced region. The computer checked all "+all.length+" in a moment. You still decide whether the answer makes sense.","ok");const b=el("button",null,"Next level ▶");b.onclick=()=>gateTo(3);$(".bar").appendChild(b);return}
+   const res=$("#dbres");let n=0;const iv=setInterval(()=>{if(n>=all.length){clearInterval(iv);say("Best match: LHFV, a 100% match across the sequenced region. The computer checked all "+all.length+" in a moment. You still decide whether the answer makes sense.","ok");const b=el("button",null,"Next level ▶︎");b.onclick=()=>gateTo(3);$(".bar").appendChild(b);return}
     const x=all[n++];const row=el("div","lb",`<span class="nm">${n}. ${x.name}</span><span class="bw"><i style="width:${(GL-x.d)/GL*100}%"></i></span><span class="ct">${GL-x.d}/${GL}</span>`);if(x.d===0)row.classList.add("top");res.appendChild(row)},90)}}
 }
 
@@ -419,7 +424,7 @@ function lvl3(w){
   ui.hide();sh.style.display="none";tray.style.display="none";const q=$("#after");q.innerHTML=`<div class="card2" style="margin-top:6px;padding:4px 12px"><b>Last question from the head of the agency.</b> Can the genome alone tell us who infected whom?</div><div class="opts" id="opts"></div>`;
   const opts=[["Yes. If two samples have identical DNA, the virus passed directly from one to the other, so the genome alone shows who infected whom.",0,"Think again. Identical DNA shows the samples are related, not which way the virus went."],["Not yet. Only if we sequenced a lot more samples: with enough genomes from the farm and the village, the DNA alone would show who infected whom.",0,"More samples help, but DNA alone still does not tell us who infected whom."],["No. Matching DNA shows which virus samples are closely related, but we also need dates, places and contacts to work out who most likely infected whom.",1]];
   shuffle(opts).forEach(([t,ok,why])=>{const b=el("button","alt",t);b.onclick=()=>{if(!ok){lose();say(why,"no");return}
-   say("Correct. Sequencing shows which virus samples are closely related. Working out who infected whom also needs dates, places and who met whom. Talk in your team: could the vet have caught it from the pig, or the pig from the vet?","ok");$("#opts").querySelectorAll("button").forEach(x=>x.disabled=true);const f=el("button",null,"Finish ▶");f.onclick=()=>gateTo(4);$(".bar").appendChild(f)};$("#opts").appendChild(b)})}
+   say("Correct. Sequencing shows which virus samples are closely related. Working out who infected whom also needs dates, places and who met whom. Talk in your team: could the vet have caught it from the pig, or the pig from the vet?","ok");$("#opts").querySelectorAll("button").forEach(x=>x.disabled=true);const f=el("button",null,"Finish ▶︎");f.onclick=()=>gateTo(4);$(".bar").appendChild(f)};$("#opts").appendChild(b)})}
 }
 function finish(w){
  w.innerHTML=`<div class="start"><h2 style="font-size:36px">${S.team}: report to the head of the national health agency</h2><p style="font-size:22px">It is <b>LHFV</b>. The farmhand's genome is a <b>100% match</b> to LHFV across the sequenced region (all ${GL} letters). The piglet and the vet match the farmhand exactly; the bat is a close relative; the stored lab sample is an older, more distant relative.</p><p class="sub" style="font-size:20px">Stars: ${S.stars.map((s,i)=>`Level ${i+1} ${"★".repeat(s)}`).join(" · ")}</p></div>`}
